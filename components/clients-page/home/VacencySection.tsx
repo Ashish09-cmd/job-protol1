@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Icon } from "@iconify/react";
 import JobCard from "@/components/ui/JobCard";
 import JobTabs, { type JobTab } from "@/components/ui/JobTabs";
-import { MOCK_JOBS } from "@/lib/constants/mock-jobs";
+import type { Job } from "@/lib/types/job";
 
 /** Page the "Explore Opportunities" button navigates to. */
 const JOB_CATEGORIES_PATH = "/category";
@@ -16,7 +16,11 @@ const MAX_VISIBLE_JOBS = 16;
 /** Must match the `duration-200` class on the grid wrapper below. */
 const FADE_DURATION_MS = 200;
 
-export default function VacencySection() {
+interface VacencySectionProps {
+  jobs: Job[];
+}
+
+export default function VacencySection({ jobs }: VacencySectionProps) {
   const [activeTab, setActiveTab] = useState<JobTab>("all");
   const [isVisible, setIsVisible] = useState(true);
   const fadeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -28,9 +32,9 @@ export default function VacencySection() {
     };
   }, []);
 
-  const visibleJobs = MOCK_JOBS.filter(
-    (job) => activeTab === "all" || job.type === activeTab,
-  ).slice(0, MAX_VISIBLE_JOBS);
+  const visibleJobs = jobs
+    .filter((job) => activeTab === "all" || job.type === activeTab)
+    .slice(0, MAX_VISIBLE_JOBS);
 
   // Fade out -> swap the list -> fade back in.
   const handleTabChange = (tab: JobTab) => {

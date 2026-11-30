@@ -1,16 +1,17 @@
-import CategoryJobs from '@/components/clients-page/category/CategoryJobs';
-import { MOCK_JOBS } from '@/lib/constants/mock-jobs';
-import { Metadata } from 'next';
-import React from 'react'
+import CategoryJobs from "@/components/clients-page/category/CategoryJobs";
+import { getJobs } from "@/lib/data/jobs";
+import { Metadata } from "next";
+import React from "react";
 
 export const metadata: Metadata = {
   title: "Browse Jobs & Internships by Category",
   description:
     "Filter verified jobs and internships by level, employment type, education and industry, and apply directly on the platform.",
 };
- 
 
-export default function CategoryPage() {
+export default async function CategoryPage() {
+  const jobs = await getJobs();
+
   return (
     <>
       <section className="bg-blue-50">
@@ -28,7 +29,7 @@ export default function CategoryPage() {
           </div>
         </div>
       </section>
-      <CategoryJobs jobs={MOCK_JOBS} />;
+      <CategoryJobs jobs={jobs} />
     </>
   );
 }

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CategoryJobs from "@/components/clients-page/category/CategoryJobs";
-import { MOCK_JOBS } from "@/lib/constants/mock-jobs";
 import { SEARCH_PARAM } from "@/lib/constants/search";
-import { searchJobs } from "@/lib/utils/filter-and-sort-jobs";
+import { getJobs } from "@/lib/data/jobs";
 import JobSearchBar from "@/components/clients-page/home/partials/JobSearchBar";
 
 /** Update to your job seeker registration route. */
@@ -40,8 +39,7 @@ export async function generateMetadata({
 export default async function SearchPage({ searchParams }: SearchPageProps) {
   const query = getQuery(await searchParams);
 
-  // Replace with your API call, e.g. await getJobs({ query }).
-  const results = searchJobs(MOCK_JOBS, query);
+  const results = await getJobs({ q: query || undefined });
 
   return (
     <>
