@@ -7,9 +7,10 @@ export interface JobDetailCompany {
   banner?: string;
   website?: string;
   industry: string;
-  foundedYear: number;
-  pastJobs: number;
-  organizationSize: string;
+  foundedYear?: number;
+  pastJobs?: number;
+  organizationSize?: string;
+  
 }
 
 /** A titled checklist, e.g. "Key Responsibilities" or "Requirements". */
